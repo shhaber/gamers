@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <label for="name">name</label>
+        <input type="name">
+        <br>
+        <label for="email">email</label>
+        <input type="email">
+        <br>
+        <label for="phone">phone</label>
+        <input type="number">
+        <br>
+    </div>
+    <table border="1">
+        <thead>
+        <tr>
+            <th>Delete</th>
+            <th>ID</th>
+            <th>Nmae</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Edit</th>
+        </tr>
+        </thead>
+        <tbody id="myTable"></tbody>
+    </table>
+    <script>
+        //localStorage.setItem('contacts',JSON.stringify({id:1,name:"shhab",email:"shhabe.zoubi200@gmail.com", phone:"053"}))
+        let contacts = JSON.parse(localStorage.getItem('contacts'))
+        if (contacts == null){
+            localStorage.setItem('contacts', JSON.stringify([]))
+        }
+        if (contacts.length == 0){
+            localStorage.setItem('nextID',JSON.stringify(1))
+
+        }
+
+        //read
+        function createtable(data){
+            let txt = "";
+
+            for(obj of data){
+                txt+="<tr>"
+                txt+= `<td><button>Edit</buttom></td>`;
+                for(k of obj){
+                    txt+=<td>${obj[k]}</td>;
+                }
+                txt+=`<td><button>Edit</buttom></td>`;
+                txt+= "</tr>";
+
+            }
+            document.getElementById('myTable').innerHTML = txt;
+        }
+        //Create
+        function addContact(){
+            let id = JSON.parse(localStorage.getItem('nextID'));
+            let name = document.getElementById('name').value;
+            let email = document.getElementById('email').value;
+            let phone = document.getElementById('phone').value;
+            let obj = {id,name,email,phone};
+            contacts.push(obj);
+            localStorage.setItem('contacts',JSON.stringify(contacts))
+            createtable(contacts);
+            document.getElementById('name').value = "";
+            document.getElementById('email').value = "";
+            document.getElementById('phone').value = "";
+            localStorage.setItem('nextID',JSON.stringify(id+1))
+            nextID++;
+        }
+        createtable(contacts)
+
+    </script>
+</body>
+</html>
